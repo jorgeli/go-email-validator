@@ -84,25 +84,46 @@ var invalidSupported = []string{
 }
 
 func TestValidSupported(t *testing.T) {
+	pass, fail := 0, 0
 	for _, email := range validSupported {
-		if !emailvalidator.Validate(email) {
+		result := emailvalidator.Validate(email)
+		t.Logf("%-60s → %v", email, result)
+		if !result {
 			t.Errorf("expected valid, got invalid: %q", email)
+			fail++
+		} else {
+			pass++
 		}
 	}
+	t.Logf("\nValidSupported:   pass=%d fail=%d", pass, fail)
 }
 
 func TestInvalidSupported(t *testing.T) {
+	pass, fail := 0, 0
 	for _, email := range invalidSupported {
-		if emailvalidator.Validate(email) {
+		result := emailvalidator.Validate(email)
+		t.Logf("%-60s → %v", email, result)
+		if result {
 			t.Errorf("expected invalid, got valid: %q", email)
+			fail++
+		} else {
+			pass++
 		}
 	}
+	t.Logf("\nInvalidSupported: pass=%d fail=%d", pass, fail)
 }
 
 func TestValidUnsupported(t *testing.T) {
+	pass, fail := 0, 0
 	for _, email := range validUnsupported {
-		if emailvalidator.Validate(email) {
+		result := emailvalidator.Validate(email)
+		t.Logf("%-60s → %v", email, result)
+		if result {
 			t.Errorf("expected invalid (unsupported format), got valid: %q", email)
+			fail++
+		} else {
+			pass++
 		}
 	}
+	t.Logf("\nValidUnsupported: pass=%d fail=%d", pass, fail)
 }
